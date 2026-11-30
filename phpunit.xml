@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         cacheDirectory="storage/framework/cache/phpunit">
+    <testsuites>
+        <testsuite name="query_builder">
+            <directory suffix="_test.php">tests/query_builder</directory>
+        </testsuite>
+        <testsuite name="helpers">
+            <directory suffix="_test.php">tests/helpers</directory>
+        </testsuite>
+        <testsuite name="orm">
+            <directory suffix="_test.php">tests/orm</directory>
+        </testsuite>
+        <testsuite name="studio">
+            <directory suffix="_test.php">tests/studio</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

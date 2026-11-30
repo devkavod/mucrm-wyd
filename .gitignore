@@ -1,0 +1,19 @@
+vendor/*
+storage/app/*
+storage/cache/*
+storage/logs/*
+storage/framework/*
+*.rar
+*.zip
+*.exe
+*.bmp
+
+# Docs (Astro)
+docs/node_modules/
+docs/dist/
+docs/.astro/
+
+# Studio (Vite) — fonte em app/modules/studio/frontend, build em public/assets/studio
+app/modules/studio/frontend/node_modules/
+
+infinitepay-adicionar

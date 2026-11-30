@@ -1,0 +1,61 @@
+{
+    "name": "mucrm/framework",
+    "description": "MUCRM Game Framework - Desenvolva de forma livre.",
+    "type": "project",
+    "license": "proprietary",
+    "keywords": [
+        "framework",
+        "crm",
+        "mu",
+        "muonline",
+        "ogocx",
+        "louis",
+        "muemu",
+        "origin",
+        "engine",
+        "games",
+        "mmorpg",
+        "crm",
+        "fps",
+        "source"
+    ],
+    "autoload": {
+        "psr-4": {
+            "MUCRM\\": "app/"
+        },
+        "files": [
+            "app/autoload.php",
+            "bootstrap/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MUCRM\\Tests\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "MUCRM Game Framework",
+            "email": "suporteoficial@mucrm.com.br",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "mercadopago/dx-php": "^3.7",
+        "phpmailer/phpmailer": "^7.1",
+        "symfony/var-dumper": "^6.4"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "preferred-install": "dist",
+        "audit": {
+            "block-insecure": false
+        }
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "3.93.1",
+        "phpunit/phpunit": "^11.5.42"
+    }
+}
