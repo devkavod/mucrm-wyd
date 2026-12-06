@@ -116,8 +116,8 @@ mucrm new meu-projeto
 ## Instalação
 
 ```bash
-git clone https://github.com/devkavod/mucrm-v5-wyd.git
-cd mucrm-v5-wyd
+git clone https://github.com/devkavod/mucrm-wyd.git
+cd mucrm-wyd
 composer install
 ```
 
