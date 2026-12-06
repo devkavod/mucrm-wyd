@@ -17,3 +17,7 @@ docs/.astro/
 app/modules/studio/frontend/node_modules/
 
 infinitepay-adicionar
+
+# Código original do WYD (referência local, não sobe para o repositório)
+_codigo_original/
+_codigo-base-modelo/

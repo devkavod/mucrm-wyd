@@ -8,7 +8,8 @@
  *   php mucrm migrate
  *   php mucrm make:model user -m
  *
- * Os comandos ficam em app/engine/console/application.php, a mesma aplicação de
+ * Os comandos ficam em console/application.php do engine (pacote
+ * devkavod/mucrm-framework, em vendor/), a mesma aplicação de
  * console usada pelo MUCRM Studio. Este arquivo só prepara o ambiente do terminal.
  */
 

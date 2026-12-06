@@ -46,7 +46,6 @@ class app_handler extends handler
             'admin_password' => 'required|string',
 
             'theme'       => 'required|string',
-            'master_key'  => 'required|string',
             'environment' => 'required|string',
             'debug'       => 'required',
             'timestamp'   => 'required|string',
@@ -72,7 +71,6 @@ class app_handler extends handler
             'app.admin.password' => $validate['admin_password'],
 
             'system.theme'              => $validate['theme'],
-            'system.license.master_key' => trim($validate['master_key']),
             'system.environment'        => $validate['environment'],
             'system.debug'              => $isDebugActive,
             'system.timestamp'          => $validate['timestamp'],

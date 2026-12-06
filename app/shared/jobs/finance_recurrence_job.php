@@ -18,7 +18,9 @@ class finance_recurrence_job extends job
 {
     public int $tries = 1;
 
-    public int $timeout = 120;
+    // Abaixo de 90 s: depois disso o worker considera a reserva abandonada e outro
+    // worker poderia gerar os mesmos lançamentos ao mesmo tempo.
+    public int $timeout = 80;
 
     public bool $unique = true;
 

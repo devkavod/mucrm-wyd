@@ -1,5 +1,0 @@
-[WYD]
-10671 notice.zip
-10672 1234.zip
-10673 12345.zip
-NOTIC 576 376 http://149.56.33.227/update/41.jpg

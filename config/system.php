@@ -10,10 +10,7 @@ return [
   ],
   'domain' => '',
   'url' => '',
-  'license' => 
-  [
-    'master_key' => 'mucrm-key-e97d669b31550ced81690c3f41d021219edec538a412cadbd3cf1923238c2307',
-  ],
+  'app_key' => 'mucrm-key-e97d669b31550ced81690c3f41d021219edec538a412cadbd3cf1923238c2307',
   'environment' => 'local',
   'debug' => true,
   'timestamp' => 'America/Sao_Paulo',

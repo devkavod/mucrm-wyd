@@ -8,7 +8,6 @@ if (file_exists(__DIR__ . '/install.lock')) {
 
 $minPhpVersion   = '8.3';
 $phpVersionValid = version_compare(PHP_VERSION, $minPhpVersion, '>=');
-$ioncubeLoaded   = extension_loaded('ioncube') || function_exists('ioncube_loader_version');
 
 $extensions = [
     'pdo_sqlsrv' => extension_loaded('pdo_sqlsrv'),
@@ -116,13 +115,6 @@ $mysqlReady  = $extensions['pdo_mysql'];
                                 </span>
                             </div>
                         <?php endforeach; ?>
-
-                        <div class="flex items-center justify-between  rounded border <?= $ioncubeLoaded ? 'border-emerald-500/15 bg-zinc-900/50' : 'border-zinc-800 bg-zinc-900/30' ?> px-3.5 py-2.5">
-                            <span class=" text-[11px] text-zinc-400">ioncube_loader</span>
-                            <span class="text-[10px] font-bold uppercase <?= $ioncubeLoaded ? 'text-emerald-400' : 'text-zinc-600' ?>">
-                                <?= $ioncubeLoaded ? 'Ativa' : 'Off' ?>
-                            </span>
-                        </div>
                     </div>
                 </aside>
 
@@ -191,13 +183,6 @@ $mysqlReady  = $extensions['pdo_mysql'];
                                         class="w-full rounded border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-100 placeholder-zinc-700 outline-none transition focus:border-zinc-500">
                                 </div>
                             </div>
-                        </div>
-
-                        <div>
-                            <h2 class="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">3. Licença</h2>
-                            <label for="license_key" class="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-zinc-400">License Master Key</label>
-                            <input type="text" id="license_key" name="license_key" placeholder="mucrm-key-..." required
-                                class="w-full rounded border border-zinc-800 bg-zinc-900 px-3 py-2.5  text-xs text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500">
                         </div>
 
                         <button type="submit"

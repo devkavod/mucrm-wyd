@@ -77,7 +77,7 @@ function createPdoConnection(
 }
 
 /**
- * Atualiza bootstrap/config/system.php com conexão e licença.
+ * Atualiza config/system.php com a conexão e gera a app_key da instalação.
  */
 function updateSystemConfigFile(
     string $configDriver,
@@ -85,8 +85,7 @@ function updateSystemConfigFile(
     string $port,
     string $database,
     string $username,
-    string $password,
-    string $licenseKey
+    string $password
 ): void {
     $configPath = __DIR__ . '/../config/system.php';
 
@@ -100,8 +99,10 @@ function updateSystemConfigFile(
         throw new Exception('O arquivo system.php não retornou um array válido.');
     }
 
-    $config['license']['master_key'] = trim($licenseKey);
-    $config['database']['default']   = $configDriver;
+    // Chave própria de cada instalação: assina os jobs da fila (system.app_key).
+    unset($config['license']);
+    $config['app_key']             = bin2hex(random_bytes(32));
+    $config['database']['default'] = $configDriver;
 
     $connection = [
         'driver'   => $configDriver === 'dblib' ? 'dblib' : $configDriver,
@@ -190,14 +191,13 @@ $port           = trim((string) ($_POST['port'] ?? ''));
 $database       = trim((string) ($_POST['dbname'] ?? ''));
 $username       = trim((string) ($_POST['username'] ?? ''));
 $password       = (string) ($_POST['password'] ?? '');
-$licenseKey     = trim((string) ($_POST['license_key'] ?? ''));
 
 if (!in_array($selectedDriver, ['sqlsrv', 'mysql'], true)) {
     installResponse('Erro', 'Driver inválido. Selecione SQL Server ou MySQL.', 'error');
 }
 
-if ($host === '' || $port === '' || $database === '' || $username === '' || $licenseKey === '') {
-    installResponse('Erro', 'Preencha todos os campos obrigatórios (incluindo usuário e licença).', 'error');
+if ($host === '' || $port === '' || $database === '' || $username === '') {
+    installResponse('Erro', 'Preencha todos os campos obrigatórios (incluindo usuário).', 'error');
 }
 
 try {
@@ -205,7 +205,7 @@ try {
     createPdoConnection($pdoDriver, $host, $port, $database, $username, $password);
 
     $configDriver = $pdoDriver;
-    updateSystemConfigFile($configDriver, $host, $port, $database, $username, $password, $licenseKey);
+    updateSystemConfigFile($configDriver, $host, $port, $database, $username, $password);
 
     runInstallMigrations();
 
