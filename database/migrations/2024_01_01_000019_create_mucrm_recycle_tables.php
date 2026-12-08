@@ -10,7 +10,7 @@ return new class extends migration
     {
         schema::create_if_not_exists('mucrm_recycle_rules', function (blueprint $table) {
             $table->uuid('id')->primary();
-            $table->integer('item_proto_id');
+            $table->unsigned_integer('item_proto_id'); // mesmo tipo do id de mucrm_shop_items (FK no MySQL)
             $table->integer('min_level')->default(0);
             $table->tiny_integer('allow_normal')->default(0);
             $table->tiny_integer('allow_excellent')->default(0);

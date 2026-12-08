@@ -8,7 +8,7 @@ return new class extends migration
 {
     public function up(): void
     {
-        schema::create_if_not_exists('mucrm_jobs', function (blueprint $table) {
+        schema::create_if_not_exists('queue_jobs', function (blueprint $table) {
             $table->id();
             $table->string('queue', 100)->default('default');
             $table->string('signature')->nullable()->unique();
@@ -25,6 +25,6 @@ return new class extends migration
 
     public function down(): void
     {
-        schema::drop_if_exists('mucrm_jobs');
+        schema::drop_if_exists('queue_jobs');
     }
 };

@@ -3,6 +3,11 @@ storage/app/*
 storage/cache/*
 storage/logs/*
 storage/framework/*
+
+# Gerados em public/ (raiz do site): cópias do "php mucrm assets:publish" e uploads.
+/public/themes/
+/public/modules/
+/public/uploads/
 *.rar
 *.zip
 *.exe

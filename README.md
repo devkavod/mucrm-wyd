@@ -121,9 +121,18 @@ cd mucrm-wyd
 composer install
 ```
 
+O domínio deve apontar para a pasta `public/` do projeto (como no Laravel). Em hospedagem que não
+deixa trocar a pasta, ou no XAMPP em `htdocs/projeto`, o `.htaccess` da raiz já desvia tudo para
+`public/`. No nginx, use `root /caminho/do/projeto/public;` e
+`try_files $uri $uri/ /index.php?$query_string;`.
+
 Depois, acesse `/install` no navegador e siga o instalador web: ele valida o ambiente, grava a
-configuração do banco e cria as tabelas. Ao final, o instalador cria `install/install.lock`;
+configuração do banco e cria as tabelas. Ao final, o instalador cria `public/install/install.lock`;
 para reinstalar, remova esse arquivo.
+
+Ao atualizar um servidor que já estava instalado, rode `php mucrm migrate` uma vez: ele renomeia
+as tabelas antigas do framework (`mucrm_jobs`, `mucrm_failed_jobs`, `mucrm_api_tokens`,
+`mucrm_migrations`) para os nomes atuais e roda as migrations novas.
 
 Para tarefas agendadas e filas, configure o cron do servidor:
 
@@ -140,7 +149,7 @@ app/
   shared/        Models e jobs compartilhados (drops, experiência, config do servidor)
 config/          Sistema, rankings, eventos, mapas, loja e autenticação
 database/        Migrations
-install/         Instalador web
+public/          Raiz do site: index.php, imagens, js, css e o instalador web (public/install)
 routes/          Rotas do site, do jogador, do admin e da API
 themes/          Temas do site, painéis, gate e e-mails
 mucrm            CLI (php mucrm)

@@ -24,7 +24,7 @@ return new class extends migration
             $table->uuid('id')->primary();
             $table->string('username', 10)->nullable();
             $table->string('item_hex', 150)->nullable();
-            $table->integer('item_proto_id');
+            $table->unsigned_integer('item_proto_id'); // mesmo tipo do id de mucrm_shop_items (FK no MySQL)
             $table->integer('price')->default(0);
             $table->date_time('created_at')->use_current()->nullable();
             $table->date_time('updated_at')->use_current()->nullable();

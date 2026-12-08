@@ -42,9 +42,10 @@ return [
     'last_used_throttle_minutes' => 5,
 
     /**
-     * Modelo padrão tokenable.
+     * Model das contas do login (auth()->user(), auth::attempt()) e dos tokens da API.
+     * Sem esta chave, o framework procuraria app/shared/models/user.php.
      */
-    'tokenable_model' => \MUCRM\modules\account\models\user::class,
+    'model' => \MUCRM\modules\account\models\user::class,
 
     /**
      * Lista de origens liberadas para a API (aplicada automaticamente em /api/*).

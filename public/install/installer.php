@@ -87,7 +87,7 @@ function updateSystemConfigFile(
     string $username,
     string $password
 ): void {
-    $configPath = __DIR__ . '/../config/system.php';
+    $configPath = dirname(__DIR__, 2) . '/config/system.php';
 
     if (!file_exists($configPath)) {
         throw new Exception('Arquivo config/system.php não encontrado.');
@@ -141,7 +141,7 @@ function updateSystemConfigFile(
  */
 function clearCompiledConfigCache(): void
 {
-    $cacheFile = __DIR__ . '/../storage/framework/cache/config.php';
+    $cacheFile = dirname(__DIR__, 2) . '/storage/framework/cache/config.php';
 
     if (is_file($cacheFile)) {
         @unlink($cacheFile);
@@ -155,7 +155,8 @@ function clearCompiledConfigCache(): void
  */
 function runInstallMigrations(): array
 {
-    $base = dirname(__DIR__);
+    // O instalador fica em public/install: a raiz do projeto está dois níveis acima.
+    $base = dirname(__DIR__, 2);
     $autoload = $base . '/vendor/autoload.php';
 
     if (!is_file($autoload)) {

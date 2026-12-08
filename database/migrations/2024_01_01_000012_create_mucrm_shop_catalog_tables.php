@@ -94,7 +94,7 @@ return new class extends migration
         schema::create_if_not_exists('mucrm_shop_combo_package_items', function (blueprint $table) {
             $table->uuid('id')->primary();
             $table->uuid('package_id');
-            $table->integer('item_proto_id');
+            $table->unsigned_integer('item_proto_id'); // mesmo tipo do id de mucrm_shop_items (FK no MySQL)
             $table->integer('quantity')->default(1)->nullable();
             $table->integer('excellent')->default(6)->nullable();
 
@@ -105,7 +105,7 @@ return new class extends migration
         schema::create_if_not_exists('mucrm_shop_offers', function (blueprint $table) {
             $table->uuid('id')->primary();
             $table->uuid('sub_category_id');
-            $table->integer('item_proto_id');
+            $table->unsigned_integer('item_proto_id'); // mesmo tipo do id de mucrm_shop_items (FK no MySQL)
             $table->integer('price')->default(0);
             $table->tiny_integer('active')->default(1)->nullable();
 

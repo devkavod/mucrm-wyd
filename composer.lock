@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4efa92f230dd9a106ef268bc8709efa7",
+    "content-hash": "4c6113446f43185f6fd2277245923912",
     "packages": [
         {
             "name": "devkavod/mucrm-framework",
-            "version": "2.0.0",
+            "version": "3.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devkavod/mucrm-framework.git",
-                "reference": "10c364b8c6482b2ace8605fc8499bfafcea9dbef"
+                "reference": "f9b60c62b03b96df10f850a67568e9dd522cc9cb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/10c364b8c6482b2ace8605fc8499bfafcea9dbef",
-                "reference": "10c364b8c6482b2ace8605fc8499bfafcea9dbef",
+                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/f9b60c62b03b96df10f850a67568e9dd522cc9cb",
+                "reference": "f9b60c62b03b96df10f850a67568e9dd522cc9cb",
                 "shasum": ""
             },
             "require": {
@@ -65,29 +65,56 @@
                     "role": "Developer"
                 }
             ],
-            "description": "MUCRM Game Framework - Desenvolva de forma livre.",
+            "description": "O MUCRM Framework.",
             "homepage": "https://mucrm.com.br",
             "keywords": [
+                "SPA",
+                "admin-panel",
+                "api",
+                "api-tokens",
+                "auth",
+                "cache",
+                "cli",
                 "cms",
+                "cron",
                 "framework",
+                "full-stack",
+                "game",
                 "game-framework",
                 "game-server",
+                "inertia",
+                "inertiajs",
+                "jobs",
+                "mail",
+                "middleware",
                 "migrations",
                 "mmorpg",
                 "mu-online",
                 "mucrm",
                 "mvc",
+                "mysql",
                 "orm",
+                "php",
                 "php-framework",
                 "query-builder",
+                "queue",
+                "react",
+                "routing",
+                "scheduler",
+                "seeders",
                 "sql-server",
+                "template-engine",
+                "validation",
+                "vite",
+                "vue",
+                "web-framework",
                 "web-panel"
             ],
             "support": {
                 "issues": "https://github.com/devkavod/mucrm-framework/issues",
                 "source": "https://github.com/devkavod/mucrm-framework"
             },
-            "time": "2026-12-06T00:23:32+00:00"
+            "time": "2026-12-08T16:51:36+00:00"
         },
         {
             "name": "mercadopago/dx-php",

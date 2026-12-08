@@ -28,12 +28,15 @@ class auth_integration_test extends orm_case
 
         $this->boot('mysql');
 
-        $this->pdo->exec('CREATE TABLE MEMB_INFO (memb___id TEXT PRIMARY KEY COLLATE NOCASE, memb_name TEXT, mail_addr TEXT)');
-        $this->pdo->exec('CREATE TABLE Character (Name TEXT PRIMARY KEY, AccountID TEXT COLLATE NOCASE, CtlCode INTEGER, cLevel INTEGER)');
-        $this->pdo->exec("INSERT INTO MEMB_INFO VALUES ('mago', 'Mago', 'mago@x.com'), ('outro', 'Outro', 'o@x.com')");
-        $this->pdo->exec("INSERT INTO Character VALUES ('MagoX', 'mago', 0, 400), ('MagoGM', 'MAGO', 32, 1), ('Alt', 'outro', 0, 10)");
+        // Tabelas do WYD: accounts (contas) e characteres (personagens, ligados por account_id).
+        // O orm_case cria uma accounts genérica para os outros testes: aqui vale a do WYD.
+        $this->pdo->exec('DROP TABLE accounts');
+        $this->pdo->exec('CREATE TABLE accounts (id INTEGER PRIMARY KEY, username TEXT)');
+        $this->pdo->exec('CREATE TABLE characteres (id INTEGER PRIMARY KEY, account_id INTEGER, nick TEXT, level INTEGER)');
+        $this->pdo->exec("INSERT INTO accounts VALUES (1, 'mago'), (2, 'outro')");
+        $this->pdo->exec("INSERT INTO characteres VALUES (1, 1, 'MagoX', 400), (2, 1, 'MagoGM', 1), (3, 2, 'Alt', 10)");
 
-        $user = user::query()->where('memb___id', 'mago')->first();
+        $user = user::query()->where('username', 'mago')->first();
         auth::login($user);
 
         $this->pdo->reset_statements();
@@ -50,7 +53,7 @@ class auth_integration_test extends orm_case
         $characters = auth()->characters;
 
         $this->assertInstanceOf(collection::class, $characters);
-        $this->assertSame(['MagoX', 'MagoGM'], $this->names($characters, 'Name'));
+        $this->assertSame(['MagoX', 'MagoGM'], $this->names($characters, 'nick'));
     }
 
     public function test_auth_relation_is_cached_for_the_request(): void
@@ -60,7 +63,7 @@ class auth_integration_test extends orm_case
         $queries = $this->count_queries(function () {
             auth()->characters;
             auth()->characters;
-            auth()->characters->filter(fn ($c) => $c->CtlCode == 0);
+            auth()->characters->filter(fn ($c) => $c->level >= 10);
         });
 
         $this->assertSame(1, $queries);
@@ -71,9 +74,9 @@ class auth_integration_test extends orm_case
     {
         $this->login();
 
-        $active = auth()->characters()->where('CtlCode', 0)->get();
+        $active = auth()->characters()->where('level', '>=', 10)->get();
 
-        $this->assertSame(['MagoX'], $this->names($active, 'Name'));
+        $this->assertSame(['MagoX'], $this->names($active, 'nick'));
         $this->assertFalse(auth()->relation_loaded('characters'));
     }
 
@@ -84,9 +87,9 @@ class auth_integration_test extends orm_case
 
         // Mesmo padrão de app/modules/market/handlers/character/user_handler.php
         auth()->load('characters');
-        $characters = auth()->characters->filter(fn ($character) => $character->CtlCode == 0);
+        $characters = auth()->characters->filter(fn ($character) => $character->level >= 10);
 
-        $this->assertSame(['MagoX'], $this->names($characters, 'Name'));
+        $this->assertSame(['MagoX'], $this->names($characters, 'nick'));
     }
 
     public function test_nested_access_from_auth_characters_without_n_plus_one(): void
@@ -108,15 +111,15 @@ class auth_integration_test extends orm_case
         $queries = $this->count_queries(fn () => $characters->load('account'));
 
         $this->assertSame(1, $queries);
-        $this->assertSame(['mago', 'mago'], array_map(fn (character $c) => $c->account?->memb___id, $characters->get_items()));
+        $this->assertSame(['mago', 'mago'], array_map(fn (character $c) => $c->account?->username, $characters->get_items()));
     }
 
     public function test_eager_loading_users_with_characters(): void
     {
         $this->login();
 
-        $users = user::query()->with('characters')->order_by('memb___id')->get()->get_items();
+        $users = user::query()->with('characters')->order_by('username')->get()->get_items();
 
-        $this->assertSame([['MagoX', 'MagoGM'], ['Alt']], array_map(fn ($u) => $this->names($u->characters, 'Name'), $users));
+        $this->assertSame([['MagoX', 'MagoGM'], ['Alt']], array_map(fn ($u) => $this->names($u->characters, 'nick'), $users));
     }
 }

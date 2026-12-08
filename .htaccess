@@ -1,52 +1,18 @@
+# Só é usado quando o domínio aponta para a raiz do projeto, e não para public/
+# (hospedagem compartilhada que não deixa trocar a pasta, ou XAMPP em htdocs/projeto).
+# Todo pedido vai para public/: nada fora dela (config, vendor, app...) fica acessível.
 <IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
-    </IfModule>
+    RewriteEngine On
 
-RewriteEngine On
+    # Tira a barra do fim da URL aqui, antes do desvio: lá dentro a URL já teria o /public.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
 
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
 
-RewriteCond %{HTTP:Authorization} .
-RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-
-
-RewriteCond %{HTTP:x-xsrf-token} .
-RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
-
-
-RewriteRule "(^|/)\." - [F]
-
-
-# Libera apenas assets estáticos dos plugins (css/js/imagens/fonts)
-RewriteRule ^app/modules/[^/]+/views/assets/.+\.(css|js|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp3|mp4|webm)$ - [L,NC]
-
-# Bloqueia o restante de pastas sensíveis
-RewriteRule ^(app|bootstrap|storage|vendor|node_modules|resources)(/|$) - [F,L,NC]
-
-# Fonte React dos temas não é pública. O navegador só recebe public/build.
-RewriteRule ^themes/.*/react/ - [F,L,NC]
-RewriteRule \.(jsx|tsx)$ - [F,L,NC]
-
-RewriteRule ^public/hot$ - [F,L,NC]
-
-
-<FilesMatch "\.(env|log|cache|sql|bak|backup|zip|rar|7z|gz|tar|tgz|bz2|sh|bat|cmd|ps1|pem|key|crt|cer|pfx|jsx|tsx)$">
+# Sem mod_rewrite não há como proteger o resto do projeto: nada é entregue.
+<IfModule !mod_rewrite.c>
     Require all denied
-</FilesMatch>
-
-
-<FilesMatch "^(composer\.(json|lock)|package(-lock)?\.json|vite\.config\.js|README\.md|CHANGELOG\.md|LICENSE|phpunit\.xml|mucrm)$">
-    Require all denied
-</FilesMatch>
-
-
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} (.+)/$
-RewriteRule ^ %1 [L,R=301]
-
-
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php?route=/$1 [L,QSA]
-
 </IfModule>

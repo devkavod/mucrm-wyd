@@ -28,7 +28,7 @@ $mysqlReady  = $extensions['pdo_mysql'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instalador — MUCRM</title>
     <link rel="icon" href="./assets/images/favicon.png" type="image/png">
-    <script src="../public/js/dist/tailwind.js"></script>
+    <script src="../js/dist/tailwind.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ $mysqlReady  = $extensions['pdo_mysql'];
         input:-webkit-autofill:focus {
             -webkit-text-fill-color: #f4f4f5 !important;
             -webkit-box-shadow: 0 0 0px 1000px #09090b inset !important;
-            transition: background-color 5000s ease-in-out 0s;t
+            transition: background-color 5000s ease-in-out 0s;
         }
 
         .driver-card input:checked+.driver-face {

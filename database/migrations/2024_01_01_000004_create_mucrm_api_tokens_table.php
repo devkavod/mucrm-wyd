@@ -8,7 +8,7 @@ return new class extends migration
 {
     public function up(): void
     {
-        schema::create_if_not_exists('mucrm_api_tokens', function (blueprint $table) {
+        schema::create_if_not_exists('api_tokens', function (blueprint $table) {
             $table->id();
             $table->string('tokenable_type');
             $table->string('tokenable_id');
@@ -25,6 +25,6 @@ return new class extends migration
 
     public function down(): void
     {
-        schema::drop_if_exists('mucrm_api_tokens');
+        schema::drop_if_exists('api_tokens');
     }
 };
