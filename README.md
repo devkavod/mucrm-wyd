@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://packagist.org/packages/devkavod/mucrm-framework"><img src="https://img.shields.io/badge/feito%20com-MUCRM%20Framework%202.x-0a6cff?style=flat-square" alt="Feito com MUCRM Framework"></a>
+  <a href="https://packagist.org/packages/devkavod/mucrm-framework"><img src="https://img.shields.io/badge/feito%20com-MUCRM%20Framework%203.x-0a6cff?style=flat-square" alt="Feito com MUCRM Framework"></a>
   <img src="https://img.shields.io/badge/PHP-8.1%2B-777bb4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.1+">
   <img src="https://img.shields.io/badge/jogo-With%20Your%20Destiny-b91c1c?style=flat-square" alt="With Your Destiny">
   <img src="https://img.shields.io/badge/SQL%20Server%20%C2%B7%20MySQL%20%C2%B7%20PostgreSQL-suportados-334155?style=flat-square" alt="Bancos suportados">
